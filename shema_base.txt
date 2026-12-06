@@ -1,0 +1,136 @@
+Table REGION
+SQL
+CREATE TABLE region (
+code_region TEXT PRIMARY KEY,
+libelle_region TEXT
+);
+
+Table DEPARTEMENT
+SQL
+CREATE TABLE departement (
+code_departement TEXT PRIMARY KEY,
+libelle_departement TEXT,
+code_region TEXT,
+FOREIGN KEY (code_region) REFERENCES region(code_region)
+);
+
+Table ACADEMIE
+SQL
+CREATE TABLE academie (
+code_academie TEXT PRIMARY KEY,
+libelle_academie TEXT
+);
+
+Table COMMUNE
+SQL
+CREATE TABLE commune (
+code_commune TEXT PRIMARY KEY,
+nom_commune TEXT,
+code_postal TEXT,
+code_departement TEXT,
+FOREIGN KEY (code_departement) REFERENCES departement(code_departement)
+);
+
+Table ADRESSE
+SQL
+CREATE TABLE adresse (
+id_adresse INTEGER PRIMARY KEY AUTOINCREMENT,
+adresse_1 TEXT,
+adresse_2 TEXT,
+adresse_3 TEXT,
+latitude REAL,
+longitude REAL,
+position TEXT,
+precision_localisation TEXT
+);
+
+Table ETABLISSEMENT
+SQL
+CREATE TABLE etablissement (
+uai TEXT PRIMARY KEY,
+ 
+nom_etablissement TEXT,
+type_etablissement TEXT,
+statut_public_prive TEXT,
+ 
+telephone TEXT,
+fax TEXT,
+mail TEXT,
+web TEXT,
+ 
+siren_siret TEXT,
+ministre_tutelle TEXT,
+ 
+nombre_eleves INTEGER,
+ 
+date_ouverture DATE,
+date_maj_ligne DATE,
+ 
+code_nature INTEGER,
+libelle_nature TEXT,
+ 
+id_adresse INTEGER,
+code_commune TEXT,
+code_academie TEXT,
+ 
+FOREIGN KEY (id_adresse) REFERENCES adresse(id_adresse),
+FOREIGN KEY (code_commune) REFERENCES commune(code_commune),
+FOREIGN KEY (code_academie) REFERENCES academie(code_academie)
+);
+
+Table CARACTERISTIQUES
+
+Toutes les colonnes booléennes ou indicateurs :
+
+SQL
+CREATE TABLE caracteristiques (
+uai TEXT PRIMARY KEY,
+ 
+restauration BOOLEAN,
+hebergement BOOLEAN,
+ 
+ecole_maternelle BOOLEAN,
+ecole_elementaire BOOLEAN,
+ 
+lycee_agricole BOOLEAN,
+lycee_militaire BOOLEAN,
+lycee_des_metiers BOOLEAN,
+ 
+multi_uai BOOLEAN,
+ 
+rpi_concentre BOOLEAN,
+ 
+FOREIGN KEY (uai) REFERENCES etablissement(uai)
+);
+
+Table FORMATIONS
+SQL
+CREATE TABLE formations (
+uai TEXT PRIMARY KEY,
+ 
+apprentissage TEXT,
+voie_generale TEXT,
+voie_technologique TEXT,
+voie_professionnelle TEXT,
+ 
+post_bac TEXT,
+segpa TEXT,
+greta TEXT,
+ 
+FOREIGN KEY (uai) REFERENCES etablissement(uai)
+);
+
+Table SECTIONS
+SQL
+CREATE TABLE sections (
+uai TEXT PRIMARY KEY,
+ 
+section_arts TEXT,
+section_cinema TEXT,
+section_sport TEXT,
+section_theatre TEXT,
+section_europeenne TEXT,
+section_internationale TEXT,
+ 
+FOREIGN KEY (uai) REFERENCES etablissement(uai)
+);
