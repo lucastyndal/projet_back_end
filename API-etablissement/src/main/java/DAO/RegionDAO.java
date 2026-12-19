@@ -69,7 +69,6 @@ public class RegionDAO {
              rs = ps.executeQuery();
              
              if(rs.next()){
-                 System.out.println("trouver");
                 String code_region=rs.getString("code_region");
                 String libelle_region=rs.getString("libelle_region");
                 int nbeleve = rs.getInt("nbeleve");

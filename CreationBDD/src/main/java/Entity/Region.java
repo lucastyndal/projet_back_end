@@ -44,4 +44,8 @@ public class Region {
         this.libelle_region = libelle_region;
     }
     
+    @Override
+    public String toString() {
+        return "Region{id=" + code_region + ", nom='" + libelle_region + "'}";
+    }
 }

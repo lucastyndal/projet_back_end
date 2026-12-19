@@ -29,7 +29,7 @@ public class MiseAJour {
     private Algorithm algorithm = Algorithm.HMAC256(this.key);
     
     @GET
-    @Path("GetToken")
+    @Path("GetTokenMJ")
     @Produces(MediaType.APPLICATION_JSON)
     public Response get_token(@HeaderParam("Authorization") String authHeader, @HeaderParam("username") String user){
         //On pourrais mettre ici la vérification de l'identité de la personne en récupérant un mot de passe et en
@@ -66,6 +66,7 @@ public class MiseAJour {
         if(!token.equals(tokenUtilisateur)){
             Response.status(Response.Status.UNAUTHORIZED).entity("Mauvais token").build();
         }
+        System.out.println("salut avanat update");
         EtablissementDAO.updateEleve(e);
         return Response.ok("mise à jour réaliser").build();
         

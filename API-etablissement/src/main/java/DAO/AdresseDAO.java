@@ -47,7 +47,7 @@ public class AdresseDAO {
         
             ps = SQLite.getConnexion().prepare(
             "SELECT id_adresse FROM adresse "
-                    + "WHERE adresse_1 = ?,  adresse_2 = ?, adresse_3 = ? ");
+                    + "WHERE adresse_1 = ? AND  adresse_2 = ? AND adresse_3 = ? ");
             
             ps.setString(1, a.getadresse_1());
             ps.setString(2, a.getadresse_2());

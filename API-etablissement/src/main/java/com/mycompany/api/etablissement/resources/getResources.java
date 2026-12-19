@@ -61,10 +61,18 @@ public class getResources {
     }
     
     @GET
-    @Path("etablissementparregion/{id}")
+    @Path("parregion/{id}")
     @Produces("application/json")
     public Response etablissementparregion(@PathParam("id") String id){
         return Response.ok(EtablissementDAO.etabissementparregion(id)).build();
         
     }
+    
+    @GET
+    @Path("{id}")
+    @Produces("application/json")
+    public Response getEtablissement(@PathParam("id") String id){
+        return Response.ok(EtablissementDAO.getEtablissement(id)).build();
+    }
+    
 }

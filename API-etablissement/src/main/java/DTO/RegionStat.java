@@ -12,7 +12,7 @@ import jakarta.xml.bind.annotation.XmlType;
  *
  * @author TYNDAL Lucas
  */
-@XmlRootElement(name = "Region")
+@XmlRootElement(name = "RegionStat")
 public class RegionStat {
     private String code_region="undefine";
     private String libelle_region="undefine";

@@ -8,6 +8,7 @@ import CSVlecture.Lecteur;
 import Entity.DataEtablissement;
 import HTTP.DataEtablissementClient;
 import Logic.CreationBDD;
+import Logic.ObtenirInformation;
 import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
@@ -22,6 +23,7 @@ public class Application {
     public static void main(String[] args) throws IOException {
         
         CreationBDD.creation();
+        ObtenirInformation.information();
         return;
     }
 }

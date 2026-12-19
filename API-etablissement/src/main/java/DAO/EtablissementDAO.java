@@ -23,6 +23,45 @@ public class EtablissementDAO {
     private static PreparedStatement ps;
     private static ResultSet rs;
     
+    private static Etablissement convertis() throws SQLException{
+        String uai = rs.getString("uai");
+
+        String nom_etablissement = rs.getString("nom_etablissement");
+        String type_etablissement = rs.getString("type_etablissement");
+        String statut_public_prive = rs.getString("statut_public_prive");
+
+        String telephone = rs.getString("telephone");
+        String fax = rs.getString("fax");
+        String mail = rs.getString("mail");
+        String web = rs.getString("web");
+
+        String siren_siret = rs.getString("siren_siret");
+        String ministre_tutelle = rs.getString("ministre_tutelle");
+
+        int nombre_eleves =rs.getInt("nombre_eleves");
+
+        String date_ouverture = rs.getString("date_ouverture");
+        String date_maj_ligne = rs.getString("date_maj_ligne");
+
+        int code_nature = rs.getInt("code_nature");
+        String libelle_nature = rs.getString("libelle_nature");
+
+        int id_adresse = rs.getInt("id_adresse");
+        String code_commune = rs.getString("code_commune");
+        String code_academie = rs.getString("code_academie");
+                
+        Etablissement e = new Etablissement(uai, nom_etablissement,
+            type_etablissement, statut_public_prive,
+            telephone, fax, mail, web,
+            siren_siret, ministre_tutelle,
+            nombre_eleves, date_ouverture,
+            date_maj_ligne, code_nature,
+            libelle_nature, id_adresse,
+            code_commune, code_academie);
+        
+        return e;
+    }
+    
     public static void creer_Etablissement(Etablissement e, int id_adress) {
     try {
 
@@ -112,6 +151,7 @@ public class EtablissementDAO {
     
     public static void updateEleve(EtablissementStat e) {
         try {
+            System.out.println("appel update");
             ps = SQLite.getConnexion().prepare(
                     "UPDATE etablissement "
                             + "SET nombre_eleves = ?, date_maj_ligne = ?, telephone = ?, fax = ?, mail = ?, web = ? "
@@ -136,29 +176,29 @@ public class EtablissementDAO {
         try {
             rs = SQLite.getConnexion().query(
                     "SELECT * FROM etablissement " +
-                            "WHERE uai=" + uai+";"
+                            "WHERE uai='" + uai+"';"
             );
-            if (!rs.next()) {
+            if (rs.next()) {
                 int idAdress = rs.getInt("id_adresse");
                  ps = SQLite.getConnexion().prepare(
-                "DELETE FROM etablissemnt WHERE uai ="+uai);
+                "DELETE FROM etablissement WHERE uai = '"+uai+"';");
                  ps.executeUpdate();
                 
                  ps = SQLite.getConnexion().prepare(
-                "DELETE FROM section WHERE uai = "+uai);
+                "DELETE FROM sections WHERE uai = '"+uai+"';");
                  ps.executeUpdate();
                 
                  ps = SQLite.getConnexion().prepare(
-                "DELETE FROM adress WHERE id_adresse = ?;");
+                "DELETE FROM adresse WHERE id_adresse = ?;");
                  ps.setInt(1, idAdress);
                  ps.executeUpdate();
                  
                 ps = SQLite.getConnexion().prepare(
-                "DELETE FROM caracteristiques WHERE uai = "+uai); 
+                "DELETE FROM caracteristiques WHERE uai = '"+uai+"';"); 
                 ps.executeUpdate();
                 
                 ps = SQLite.getConnexion().prepare(
-                "DELETE FROM formation WHERE uai = "+uai); 
+                "DELETE FROM formations WHERE uai = '"+uai+"';"); 
                 ps.executeUpdate();
                 
                 return 1;
@@ -187,41 +227,8 @@ public class EtablissementDAO {
                     + "ON region.code_region = departement.code_region "
                     + "WHERE region.code_region = "+id 
             );
-            while(rs.next()){
-                String uai = rs.getString("uai");
-
-                String nom_etablissement = rs.getString("nom_etablissement");
-                String type_etablissement = rs.getString("type_etablissement");
-                String statut_public_prive = rs.getString("statut_public_prive");
-
-                String telephone = rs.getString("telephone");
-                String fax = rs.getString("fax");
-                String mail = rs.getString("mail");
-                String web = rs.getString("web");
-
-                String siren_siret = rs.getString("siren_siret");
-                String ministre_tutelle = rs.getString("ministre_tutelle");
-
-                int nombre_eleves =rs.getInt("nombre_eleves");
-
-                String date_ouverture = rs.getString("date_ouverture");
-                String date_maj_ligne = rs.getString("date_maj_ligne");
-
-                int code_nature = rs.getInt("code_nature");
-                String libelle_nature = rs.getString("libelle_nature");
-
-                int id_adresse = rs.getInt("id_adresse");
-                String code_commune = rs.getString("code_commune");
-                String code_academie = rs.getString("code_academie");
-                
-                Etablissement e = new Etablissement(uai, nom_etablissement,
-                    type_etablissement, statut_public_prive,
-                    telephone, fax, mail, web,
-                    siren_siret, ministre_tutelle,
-                    nombre_eleves, date_ouverture,
-                    date_maj_ligne, code_nature,
-                    libelle_nature, id_adresse,
-                    code_commune, code_academie);
+            while(rs.next()){               
+                Etablissement e = convertis();
                 liste.add(e);
                 
             }
@@ -230,5 +237,22 @@ public class EtablissementDAO {
         }
         return liste.toArray(new Etablissement[0]);
     }
+
+    public static Etablissement getEtablissement(String id) {
+        try {
+            rs = SQLite.getConnexion().query(
+                    "SELECT * FROM etablissement "
+                            + "WHERE uai = '"+id+"';");
+            if(rs.next()){
+                Etablissement e = convertis();
+                return e;
+            }
+        } catch (SQLException ex) {
+            System.getLogger(EtablissementDAO.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            return null;
+        }
+        return null;
+        
+        }
 }
 

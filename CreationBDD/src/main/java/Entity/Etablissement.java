@@ -232,4 +232,9 @@ public class Etablissement {
     public void setcode_academie(String code_academie) {
         this.code_academie = code_academie;
     }
+    
+    @Override
+    public String toString() {
+        return "Etablissemnt{uai=" + uai + ", nom='" + nom_etablissement + "'}";
+    }
 }
