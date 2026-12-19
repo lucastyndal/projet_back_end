@@ -31,7 +31,7 @@ public class CommuneDAO {
         if (!rs.next()) {
 
             ps = SQLite.getConnexion().prepare(
-                "INSERT INTO commune " +
+                "INSERT OR IGNORE INTO commune " +
                 "(code_commune, nom_commune, code_postal, code_departement) " +
                 "VALUES (?, ?, ?, ?)"
             );

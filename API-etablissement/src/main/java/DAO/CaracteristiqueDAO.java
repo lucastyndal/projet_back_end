@@ -33,7 +33,7 @@ public class CaracteristiqueDAO {
         if (!rs.next()) {
 
             ps = SQLite.getConnexion().prepare(
-                "INSERT INTO caracteristiques (" +
+                "INSERT OR IGNORE INTO caracteristiques (" +
                 "uai, restauration, hebergement," +
                 "ecole_maternelle, ecole_elementaire," +
                 "lycee_agricole, lycee_militaire," +

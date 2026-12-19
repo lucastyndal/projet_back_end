@@ -1,0 +1,78 @@
+[
+  {
+    "region": {
+      "code_region": "75",
+      "libelle_region": "Nouvelle-Aquitaine"
+    },
+    "departement": {
+      "code_departement": "33",
+      "libelle_departement": "Gironde",
+      "code_region": "75"
+    },
+    "academie": {
+      "code_academie": "04",
+      "libelle_academie": "Bordeaux"
+    },
+    "commune": {
+      "code_commune": "33063",
+      "nom_commune": "Bordeaux",
+      "code_postal": "33000",
+      "code_departement": "33"
+    },
+    "adresse": {
+      "id_adresse": 1,
+      "adresse_1": "1 rue de Test",
+      "adresse_2": "",
+      "adresse_3": "",
+      "latitude": 44.84,
+      "longitude": -0.58,
+      "position": "POINT(-0.58 44.84)",
+      "precision_localisation": "Numéro de rue"
+    },
+    "etablissement": {
+      "uai": "0331234A",
+      "nom_etablissement": "Lycée de Test",
+      "type_etablissement": "Lycée",
+      "statut_public_prive": "Public",
+      "telephone": "0556000000",
+      "fax": "",
+      "mail": "contact@lycee.fr",
+      "web": "https://lycee.fr",
+      "siren_siret": "123456789",
+      "ministre_tutelle": "Education Nationale",
+      "nombre_eleves": 1200,
+      "date_ouverture": "2000-09-01",
+      "date_maj_ligne": "2026-12-08",
+      "code_nature": 300,
+      "libelle_nature": "Lycée général"
+    },
+    "caracteristique": {
+      "restauration": true,
+      "hebergement": false,
+      "ecole_maternelle": false,
+      "ecole_elementaire": false,
+      "lycee_agricole": false,
+      "lycee_militaire": false,
+      "lycee_des_metiers": true,
+      "multi_uai": false,
+      "rpi_concentre": false
+    },
+    "formation": {
+      "apprentissage": "oui",
+      "voie_generale": "oui",
+      "voie_technologique": "oui",
+      "voie_professionnelle": "non",
+      "post_bac": "oui",
+      "segpa": "non",
+      "greta": "non"
+    },
+    "section": {
+      "section_arts": "oui",
+      "section_cinema": "non",
+      "section_sport": "oui",
+      "section_theatre": "non",
+      "section_europeenne": "oui",
+      "section_internationale": "non"
+    }
+  }
+]

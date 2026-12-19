@@ -25,7 +25,7 @@ public class DepartementDAO {
         Departement d = null;
         try{
             ResultSet rs=SQLite.getConnexion().query(
-               "SELECT * FROM Departement"
+               "SELECT * FROM Departement "
                + "WHERE code_departement = "+id_departement+";"
             );
             
@@ -42,19 +42,19 @@ public class DepartementDAO {
     public static void creer_d(Departement d){
         try{
             ResultSet rs=SQLite.getConnexion().query(
-               "SELECT * FROM Departement"
+               "SELECT * FROM Departement "
                + "WHERE code_departement = "+d.getcode_departement()+";"
             );
             
             if(!rs.next()){
                 ps = SQLite.getConnexion().prepare(
-                "INSERT INTO Departement (code_departement,libelle_departement,code_region)"
-                        + "VALUES (?,?,?)."
+                "INSERT OR IGNORE INTO Departement (code_departement,libelle_departement,code_region) "
+                        + "VALUES (?,?,?);"
                 );
                 ps.setString(1, d.getcode_departement());
-                ps.setString(2, d.getlibelle_region());
+                ps.setString(2, d.getlibelle_departement());
                 ps.setString(3, d.getcode_region());
-                ps.execute();
+                ps.executeUpdate();
                 Logger.getLogger(DepartementDAO.class.getName()).log(Level.INFO, () -> "Requête creation: "+d);
             }
             

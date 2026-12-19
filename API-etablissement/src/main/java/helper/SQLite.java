@@ -30,7 +30,7 @@ public class SQLite {
         }
          System.out.println("Driver chargé correctement" );
     }    
-    private final String db_name = "/recette.db";
+    private final String db_name = "/BDD/etablissement.db";
     private static SQLite _instance;
     private Connection connexion;
     

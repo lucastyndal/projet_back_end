@@ -33,7 +33,7 @@ public class Departement {
     }
     
     @XmlElement(name="libelle_departement",required = true, nillable = true)
-    public String getlibelle_region() {
+    public String getlibelle_departement() {
         return libelle_departement; 
     }
     
@@ -42,11 +42,11 @@ public class Departement {
         return this.code_departement;
     }
 
-    public void setTitre(String code_region) {
+    public void setcode_region(String code_region) {
         this.code_region = code_region;
     }
 
-    public void setlibelle_region(String libelle_departement) {
+    public void setlibelle_departement(String libelle_departement) {
         this.libelle_departement = libelle_departement;
     }
     

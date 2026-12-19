@@ -31,7 +31,7 @@ public class AcademieDAO {
             
             if(!rs.next()){
                 ps = SQLite.getConnexion().prepare(
-                "INSERT INTO Academie (code_academie,libelle_academie)"
+                "INSERT OR IGNORE INTO Academie (code_academie,libelle_academie)"
                         + "VALUES (?,?)");
                 ps.setString(1, a.getcode_academie());
                 ps.setString(2, a.getlibelle_academie());

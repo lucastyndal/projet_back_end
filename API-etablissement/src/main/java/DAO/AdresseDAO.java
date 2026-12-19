@@ -22,15 +22,9 @@ public class AdresseDAO {
     private static ResultSet rs;
     
     
-    public static void creer_Adresse(Adresse a) {
+    public static int creer_Adresse(Adresse a) {
     try {
 
-        rs = SQLite.getConnexion().query(
-            "SELECT * FROM adresse " +
-            "WHERE id_adresse=" + a.getid_adresse()
-        );
-
-        if (!rs.next()) {
 
             ps = SQLite.getConnexion().prepare(
                 "INSERT INTO adresse " +
@@ -50,11 +44,25 @@ public class AdresseDAO {
 
             Logger.getLogger(AdresseDAO.class.getName())
                     .log(Level.INFO, () -> "Requête création : " + a);
-        }
+        
+            ps = SQLite.getConnexion().prepare(
+            "SELECT id_adresse FROM adresse "
+                    + "WHERE adresse_1 = ?,  adresse_2 = ?, adresse_3 = ? ");
+            
+            ps.setString(1, a.getadresse_1());
+            ps.setString(2, a.getadresse_2());
+            ps.setString(3, a.getadresse_3());
+            
+            rs = ps.executeQuery();
+            if(rs.next()){
+                return rs.getInt("id_adresse");
+            }
+            
 
     } catch (SQLException ex) {
         Logger.getLogger(AdresseDAO.class.getName())
                 .log(Level.SEVERE, null, ex);
     }
+    return -1;
 }
 }

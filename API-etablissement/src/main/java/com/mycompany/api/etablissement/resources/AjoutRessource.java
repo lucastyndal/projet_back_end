@@ -28,6 +28,7 @@ import com.auth0.jwt.interfaces.DecodedJWT;
 @Path("admin")
 public class AjoutRessource {
     private String key = "njksqgnjk";
+    private Algorithm algorithm = Algorithm.HMAC256(this.key);
     @GET
     public Response ping(){
         return Response
@@ -79,9 +80,7 @@ public class AjoutRessource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response get_token(@HeaderParam("Authorization") String authHeader, @HeaderParam("username") String user){
         //On pourrais mettre ici la vérification de l'identité de la personne en récupérant un mot de passe et en
-        //le comparant à une version hasser contenu dans une table utilisateur
-        Algorithm algorithm = Algorithm.HMAC256(this.key);
-        
+        //le comparant à une version hasser contenu dans une table utilisateur       
         
         String token = JWT.create()
             .withIssuer("AJOUT")
@@ -104,13 +103,28 @@ public class AjoutRessource {
             @HeaderParam("username") String user,
             DataEtablissement[] data){
         
-        if(data.length > 20){
+        String token = JWT.create()
+            .withIssuer("AJOUT")
+            .withClaim("username", user)
+            .sign(algorithm);
+        
+        String tokenUtilisateur = authHeader.replaceFirst("Bearer ", "");
+        if(!token.equals(tokenUtilisateur)){
+            Response.status(Response.Status.UNAUTHORIZED).entity("Mauvais token").build();
+        }
+        
+        if(data.length > 201){
             return Response.status(Response.Status.BAD_REQUEST)
                     .encoding("trop de donné taille>20")
                     .build();
         }
         for(DataEtablissement d : data){
-            d.ajoutBDD();
+            if(d!=null){
+                d.ajoutBDD();
+            }
+            else{
+                break;
+            }
         }
         
         return Response.ok("donné ajouter en BDD").build();
